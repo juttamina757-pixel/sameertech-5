@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ST ACADEMY - Complete Course</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{margin:0;background:#0a0a0a;color:#fff}
+.top{background:#111;padding:20px;text-align:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #ff9100}
+.top h1{margin:0;font-size:30px;letter-spacing:1px}
+.top h1 span{color:#ff9100}
+.top p{margin:4px;font-size:11px;color:#aaa;letter-spacing:2px}
+.container{max-width:550px;margin:auto;padding:16px}
+.search{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#1e1e1e;color:#fff;outline:none;font-size:14px;margin:10px 0}
+.card{background:#1a1a1a;padding:16px;border-radius:16px;margin:12px 0;border:1px solid #222;display:flex;gap:12px;align-items:center}
+.num{background:#ff9100;color:#000;width:48px;height:48px;min-width:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.card b{font-size:15px;display:block}
+.card small{color:#aaa;font-size:12px}
+.openBtn{display:block;background:#00c853;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
+.doneBtn{width:100%;background:#222;color:#fff;border:1px solid #333;padding:10px;border-radius:10px;margin-top:8px;font-weight:bold;cursor:pointer}
+.waBtn{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin:16px 0}
+.progress{background:#222;height:10px;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:#ff9100;width:0%;transition:0.3s}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>ST <span>ACADEMY</span></h1>
+<p>S = SAMEER &nbsp; T = TECH</p>
+<p style="color:#ff9100;letter-spacing:0;font-size:13px;font-weight:bold">COMPLETE COURSE - 26 PARTS</p>
+</div>
+<div class="container">
+<p style="text-align:center;color:#aaa;font-size:13px">Watch in order - Part 1 to Part 26</p>
+<div><b>Your Progress</b> <span id="pText" style="float:right;font-size:12px;color:#aaa">0 / 26</span><div class="progress"><div id="pBar"></div></div></div>
+<input class="search" id="search" placeholder="Search Part 1, Part 2..." oninput="render()">
+<div id="list"></div>
+<a class="waBtn" href="https://whatsapp.com/channel/0029VbDo55B2v1IpqmyqXS2v" target="_blank">Join WhatsApp Channel</a>
+<p style="text-align:center;color:#555;font-size:12px">© 2026 ST ACADEMY - All Rights Reserved</p>
+</div>
+
+<script>
+const LINKS = [
+"https://drive.google.com/file/d/16th_RsqNh42dLj0vbh2SiL6oNZSyi2gf/view?usp=drivesdk",
+"https://drive.google.com/file/d/1EKSbNlRy1e43Is6vWEIh5BCMUTIkW0Pe/view?usp=drivesdk",
+"https://drive.google.com/file/d/1zXx-gJ2GAn7sHhiqy9jxfCNCy5pTuoiL/view?usp=drivesdk",
+"https://drive.google.com/file/d/1IgvaccL43EXi9bsp0jxkItDOWCTSCFW2/view?usp=drivesdk",
+"https://drive.google.com/file/d/1bDygAcPKoR4-QNNvKv1eXtItkvPl8NFA/view?usp=drivesdk",
+"https://drive.google.com/file/d/1VWUWfcz0_J_ADCc3_Kpi_Xbbs1znry-6/view?usp=drivesdk",
+"https://drive.google.com/file/d/1f-eaZThcIF_CZ7VX_1weTZOfoIK07F5I/view?usp=drivesdk",
+"https://drive.google.com/file/d/1nJH2iqST9k4ZA9wLL5yikJBvRUTMsSrg/view?usp=drivesdk",
+"https://drive.google.com/file/d/1mtWcHxRG2hcSlIePwB_Nr33ckd2Hnzse/view?usp=drivesdk",
+"https://drive.google.com/file/d/1zxxz1KGE7DrZGuG9vtZZozcfMmgvYwNn/view?usp=drivesdk",
+"https://drive.google.com/file/d/1hi55_YHa2_wV2WqCMbMHBbmhp8mMYtHV/view?usp=drivesdk",
+"https://drive.google.com/file/d/1aT6M9T4dTD6XY-OTeR38nsdZa5qPMmHp/view?usp=drivesdk",
+"https://drive.google.com/file/d/1GKOgo5KMh7dn4guL4BPZW97yZ1h7-B4d/view?usp=drivesdk",
+"https://drive.google.com/file/d/1CywvVLM7xtETDxGS3_0V91TQFOzAcpsU/view?usp=drivesdk",
+"https://drive.google.com/file/d/1MdFGixkf54aKZf0wf_2E4YfjwU7yqt87/view?usp=drivesdk",
+"https://drive.google.com/file/d/11lNi62GPi7go7rUR-Qz9b2MCn8FfRHjn/view?usp=drivesdk",
+"https://drive.google.com/file/d/1GTQmgO1-CXnUlquwboi4gz4UYW9Cmgd3/view?usp=drivesdk",
+"https://drive.google.com/file/d/1g5u8eeAwbWBJVv-MR4JueC8SySRyuAKI/view?usp=drivesdk",
+"https://drive.google.com/file/d/1eFM9Z-r_QIU3715-ZZD6Y8n5OJd3OO-C/view?usp=drivesdk",
+"https://drive.google.com/file/d/1wBsOsO741aT_vaQ2MThVRqQ54H2Yht3_/view?usp=drivesdk",
+"https://drive.google.com/file/d/1ESMT6vje5d4UO3cyf3EQzb-qgKVX6L6b/view?usp=drivesdk",
+"https://drive.google.com/file/d/1FbnbGKrT8SV72TeufSJC3ma7nKITRqsO/view?usp=drivesdk",
+"https://drive.google.com/file/d/1ypA-IIqakrkwdsUIZsNn2jS-DZdAK2Yg/view?usp=drivesdk",
+"https://drive.google.com/file/d/13u7K15SXwAzT1M1FUSm88dqBcq-3I7kD/view?usp=drivesdk",
+"https://drive.google.com/file/d/1yHNDq3vQ72mRQ8E0mJZPT_kyZ1u6rp-d/view?usp=drivesdk",
+"https://drive.google.com/file/d/1PMUrjT2wdVMp3NIiO2y7bnD-x-mTwEYk/view?usp=drivesdk"
+];
+function render(){
+  let s=(document.getElementById('search').value||'').toLowerCase();
+  let done=JSON.parse(localStorage.getItem('st_done')||'[]');
+  let html='';
+  LINKS.forEach((link,i)=>{
+    let title=`ST ACADEMY - Part ${i+1}`;
+    if(s && !title.toLowerCase().includes(s) && !(`part ${i+1}`.includes(s))) return;
+    let isDone=done.includes(link);
+    html+=`<div class="card"><div class="num">${i+1}</div><div style="flex:1"><b>${title}</b><small>Complete Course - Full Video / File</small><a class="openBtn" href="${link}" target="_blank">▶ OPEN PART ${i+1}</a><button class="doneBtn" style="background:${isDone?'#00c853':'#222'}" onclick="toggleDone('${link}',this)">${isDone?'✓ Done':'Mark as Done'}</button></div></div>`;
+  });
+  document.getElementById('list').innerHTML=html || '<p style="text-align:center;color:#aaa">No part found</p>';
+  updateProgress();
+}
+function toggleDone(link,btn){
+  let done=JSON.parse(localStorage.getItem('st_done')||'[]');
+  if(done.includes(link)){ done=done.filter(d=>d!==link); }
+  else { done.push(link); }
+  localStorage.setItem('st_done',JSON.stringify(done)); render();
+}
+function updateProgress(){
+  let done=JSON.parse(localStorage.getItem('st_done')||'[]');
+  let pct=Math.round((done.length/LINKS.length)*100);
+  document.getElementById('pBar').style.width=pct+'%';
+  document.getElementById('pText').innerText=done.length+' / '+LINKS.length+' Completed';
+}
+render();
+</script>
+</body>
+</html>
